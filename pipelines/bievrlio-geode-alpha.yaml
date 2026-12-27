@@ -1,0 +1,20 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on GEODE, alpha device (Velodyne VLP-16 + external IMU on /imu/data).
+# Extrinsics: mola_lidar_odometry's geode.sh dataset profile for the alpha
+# device (the dataset's T_IMU_LiDAR); base_link is the IMU, and
+# imu_pose_in_lidar is the inverse of that pose.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "-0.0921173 0.1339880 -0.3043510 0.2846033 -0.8773175 0.1217291"
+baselink2lidar_pose_str: "0.09610 -0.13380 0.30320 -0.2865 0.8767 -0.1261"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of the other wrappers.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|1.0}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

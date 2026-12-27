@@ -1,0 +1,20 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on the Newer College Dataset, 2020 collection (Ouster OS1-64 and
+# its built-in IMU, hand-held). Extrinsics: the bags' /tf_static, as in the
+# Fast-LIO2, DLIO and GLIM wrappers' Newer College pipelines; base_link is
+# the LiDAR frame.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "-0.006253 0.011775 -0.028535 180 0 0"
+baselink2lidar_pose_str: "0 0 0 0 0 0"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of the other wrappers.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|1.0}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

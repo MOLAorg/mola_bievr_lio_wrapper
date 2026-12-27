@@ -1,0 +1,19 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on VBR (Ouster OS1 as base_link + SBG IMU by default).
+# Extrinsics: mola_lidar_odometry's vbr.sh dataset profile (VBR_IMU=sbg);
+# with VBR_IMU=ouster, export VBR_IMU_POSE_IN_LIDAR from that profile too.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: ${VBR_IMU_POSE_IN_LIDAR|-0.045630 -0.007849 -0.608415 -1.8340 -0.3841 0.5167}
+baselink2lidar_pose_str: "0 0 0 0 0 0"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of the other wrappers.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|1.0}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

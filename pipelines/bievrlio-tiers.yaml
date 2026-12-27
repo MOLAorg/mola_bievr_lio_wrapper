@@ -1,0 +1,21 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on TIERS (Ouster OS0 and its built-in IMU, trolley).
+# Extrinsics: mola_lidar_odometry's tiers.sh dataset profile with
+# TIERS_SENSOR=ouster-os0 (LiDAR and IMU share the sensor frame, which is
+# base_link).
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "0 0 0 0 0 0"
+baselink2lidar_pose_str: "0 0 0 0 0 0"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of upstream's configurations for the
+# same LiDAR (OS0, ncd.yaml and enwide.yaml). The other wrappers use 1 m and 100 m.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|0.5}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

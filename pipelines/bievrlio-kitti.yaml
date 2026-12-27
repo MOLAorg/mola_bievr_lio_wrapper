@@ -1,0 +1,22 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on KITTI odometry (Velodyne HDL-64E, no IMU).
+#
+# NOT a LIO test: KITTI has no IMU stream, and the CLI interleaves one
+# synthetic, stationary, level IMU reading before each scan (same decorator
+# as the DLIO, Fast-LIO2 and GLIM wrappers).
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "0 0 0 0 0 0"
+baselink2lidar_pose_str: "0 0 0 0 0 0"
+
+# No per-point timestamps in KITTI: every point takes the message time.
+ignore_point_timestamps: true
+
+# Range limits, from the LiDAR [m]: those of the other wrappers.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|1.0}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

@@ -1,0 +1,29 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on MCD, the Multi-Campus Dataset (day sequences): an Ouster OS1 at
+# 10 Hz as base_link, with the VectorNav VN100 (atv rig, OS1-128) or VN200
+# (hhs rig, OS1-64). Extrinsics: the dataset's atv_calib.yaml / hhs_calib.yaml
+# (T_body_os_sensor inverted; the VectorNav is z down), exported by the CI
+# harness for each key's rig as MCD_IMU_POSE_IN_LIDAR; the default is the
+# atv's, and the hhs value is
+# "0.048469 -0.031310 -0.018761 -0.6398 0.3982 -178.3993".
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: ${MCD_IMU_POSE_IN_LIDAR|0.060469 -0.012833 -0.021022 0.1993 0.6240 179.4239}
+baselink2lidar_pose_str: "0 0 0 0 0 0"
+
+# The driver stamps each cloud at the END of its sweep, while the per-point
+# "t" field counts from the sweep start (dataset documentation). This moves
+# the LiDAR stamps to the sweep start, the value of MOLA_LIDAR_TIME_OFFSET in
+# the CI harness for this dataset.
+lidar_time_offset: ${MOLA_LIDAR_TIME_OFFSET|-0.1}
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of the other wrappers.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|1.0}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

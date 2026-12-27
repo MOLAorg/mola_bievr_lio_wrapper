@@ -1,0 +1,25 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on BotanicGarden, Livox AVIA arm (/livox/lidar + Xsens IMU on
+# /imu/data, ground robot). base_link is the Xsens IMU, as in the Velodyne
+# arm (bievrlio-botanic.yaml), so both arms report the same body frame.
+# Extrinsics: T_xsens_livox = T_xsens_vlp16 * T_vlp16_livox from the
+# dataset's calib/extrinsics/calib_chain.yaml (the camera chain gives the
+# same value), as in mola_lidar_odometry's
+# lidar_odometry_from_botanicgarden_livox.yaml; imu_pose_in_lidar is its
+# inverse. The Livox points carry per-point times, so de-skew applies.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "-0.1368427 -0.0017805 0.0088736 0.2377424 0.5048930 0.2966840"
+baselink2lidar_pose_str: "0.1369218 0.0011730 -0.0076735 -0.235134 -0.506113 -0.294598"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of upstream's configuration for the
+# same LiDAR on the ground (Livox AVIA, gamma.yaml). The other wrappers use 1 m and 100 m.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|0.5}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|200.0}

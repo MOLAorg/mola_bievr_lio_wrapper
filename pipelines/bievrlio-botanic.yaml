@@ -1,0 +1,21 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on BotanicGarden (Velodyne VLP-16 + Xsens IMU, ground robot).
+# Extrinsics: mola_lidar_odometry's botanicgarden.sh dataset profile
+# (velodyne). base_link is the Xsens IMU, as in that profile, so the
+# trajectory is reported in the same frame as mola_lidar_odometry's (the
+# ground truth of this dataset tracks the Velodyne instead).
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "-0.0579683 -0.0111914 -0.1689326 1.4488696 -0.0861871 -0.4471125"
+baselink2lidar_pose_str: "0.0584868 0.0084042 0.1689155 -1.448155 0.097462 0.444791"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of the other wrappers.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|1.0}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

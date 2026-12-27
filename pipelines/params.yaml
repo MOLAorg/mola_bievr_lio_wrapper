@@ -1,0 +1,71 @@
+# -----------------------------------------------------------------------------
+# Settings of BIEVR-LIO, the same for all the datasets: every bievrlio-*.yaml
+# imports this file, and adds the topics, the extrinsics and the range limits.
+#
+# The values are those of upstream's config/params.yaml, whose sections and
+# names these are. Its C++ structures have other defaults, so all of them are
+# set here. Two values differ from that file, and none of them changes the
+# method: max_num_threads (0 there: all the cores) and debug.dashboard (true
+# there: it redraws the terminal).
+# -----------------------------------------------------------------------------
+map:
+  pixel_size_m: 0.05 # Side of the pixels of the height image of each voxel [m]
+  voxel_size_m: 0.5 # [m]
+  normal_tolerance_deg: 3 # Change of the normal that projects the image again
+  smooth: true # Gaussian smoothing of the images
+  weighted: true # Pixels weighted by the inverse of the range
+  max_size: 1500000 # Voxels kept, evicting those used longest ago
+  frame: "odom" # Only in upstream's messages: no effect here
+
+preprocess:
+  downsample_resolution_m: 0.1
+  informed_sampling: true
+  point_filter_num: 1 # Keep every n-th column of each scan
+
+optimization:
+  huber_delta: 0.1 # [m]
+  # Not in upstream's file: values of its loader and of its C++ structures.
+  img_residual: true
+  img_jacobian: true
+  max_iterations: 20
+  lm_max_iterations: 20
+  lm_init_lambda_factor: 1.0e-9
+  rotation_epsilon: 1.0e-4
+  transformation_epsilon: 1.0e-5
+  lm_debug_print: false
+
+imu:
+  window_s: 10 # Window of the inertial optimization [s]
+  t_init: 0.2 # Time at rest that gives the biases and the gravity direction [s]
+  frame: "imu" # Only in upstream's messages: no effect here
+  # Not in upstream's file: values of its loader and of its C++ structures.
+  # Unit of the accelerations: < 0 detected at the start, 0 m/s^2, > 0 g.
+  normalized: -1
+  gyro_oversample_freq: 500 # [Hz]
+
+# Not in upstream's file: values of its C++ structures.
+pipeline:
+  min_points_for_map_init: 100
+  map_size_running_threshold: 5
+  informed_sample_count: 300
+  min_map_size_for_imu_opt: 100
+  min_imu_integrators_for_opt: 5
+  gravity_prior_weight: 5.0
+
+debug:
+  publish_all_clouds: false
+  timing: false
+  log: ${BIEVRLIO_DEBUG_LOG|false}
+  dashboard: false
+  dashboard_ascii_path: ""
+  trajectory_path: ""
+
+# Threads of the whole process for parallel regions. 0: all the cores.
+max_num_threads: ${BIEVRLIO_MAX_NUM_THREADS|1}
+
+# --- Of this wrapper ---
+# Optional per-scan CSV (status, timing, IMU samples, points, map size, biases):
+scan_log_file: ${BIEVRLIO_SCAN_LOG_FILE|''}
+
+save_trajectory_to_file: ${MOLA_SAVE_TRAJECTORY|false}
+trajectory_output_file: ${MOLA_TUM_TRAJECTORY_OUTPUT|'estimated_trajectory.tum'}

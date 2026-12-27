@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on NTU VIRAL (a small drone: horizontal Ouster OS1-16 at 10 Hz +
+# VectorNav VN100 IMU at about 385 Hz); only the horizontal LiDAR is used, as
+# in mola_lidar_odometry's ntu-viral profile. Extrinsics: the dataset's
+# lidar_horz.yaml (T_Body_Lidar, the Body frame being the IMU's); base_link is
+# the profile's (the z-down Body turned 180 deg in pitch), the frame in which
+# the evaluation places the prism.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "0.050 0 -0.055 0 0 0"
+baselink2lidar_pose_str: "0.050 0 -0.055 0 180 0"
+
+# The driver stamps each cloud when it publishes it, about 0.11 s after the
+# sweep start, while the per-point "t" field counts from the sweep start. This
+# moves the LiDAR stamps back by the profile's MOLA_LIDAR_TIME_OFFSET, so that
+# the points meet the IMU at their actual times.
+lidar_time_offset: ${MOLA_LIDAR_TIME_OFFSET|-0.110}
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of the other wrappers.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|1.0}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

@@ -1,0 +1,24 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on GrandTour (Boxi Hesai XT32, undistorted clouds; STIM320 or ADIS
+# IMU, chosen by the dataset profile). Extrinsics: the same values as the
+# Fast-LIO2, DLIO and GLIM wrappers' GrandTour pipelines; the harness exports
+# GRANDTOUR_IMU_POSE_IN_LIDAR for the IMU the profile selected.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: ${GRANDTOUR_IMU_POSE_IN_LIDAR|-0.025834 0.109043 -0.091543 0.753505 -0.281543 -0.144080}
+baselink2lidar_pose_str: "0.378927 0.006448 0.293116 89.636850 -0.671173 0.042510"
+
+# The dataset already motion-compensated these clouds but kept the per-point
+# times: de-skewing them again from the IMU double-counts the motion (as
+# measured on the other wrappers). Every point takes the scan time.
+ignore_point_timestamps: ${GRANDTOUR_IGNORE_POINT_TIMESTAMPS|true}
+
+# Range limits, from the LiDAR [m]: those of upstream's configuration for this
+# dataset (grandtour.yaml). The other wrappers use 1 m and 100 m.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|0.5}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}

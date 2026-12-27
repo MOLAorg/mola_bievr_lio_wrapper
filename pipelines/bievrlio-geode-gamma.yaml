@@ -1,0 +1,22 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on GEODE, gamma device (Livox AVIA + external IMU on /imu/data).
+# Extrinsics: mola_lidar_odometry's geode.sh dataset profile for the gamma
+# device (the dataset's T_IMU_LiDAR); base_link is the IMU, and
+# imu_pose_in_lidar is the inverse of that pose. The Livox points carry
+# per-point times, so de-skew applies as for the spinning LiDARs.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "-0.0495382 0.0118244 -0.0267442 1.5737480 -0.1400644 1.4554002"
+baselink2lidar_pose_str: "0.04926 -0.01250 0.02695 -1.5768 0.1000 -1.4587"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of upstream's configuration for this
+# device (gamma.yaml). The other wrappers use 1 m and 100 m.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|0.5}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|200.0}

@@ -1,0 +1,20 @@
+# -----------------------------------------------------------------------------
+# BIEVR-LIO on the Hilti SLAM Challenge 2022 (Hesai PandarXT-32 + Alphasense
+# IMU, hand-held). Extrinsics: mola_lidar_odometry's hilti2022.sh dataset
+# profile; base_link is the IMU, the frame of the reference trajectories.
+# -----------------------------------------------------------------------------
+$import: params.yaml
+
+lidar_sensor_label: "lidar"
+imu_sensor_label: "${BIEVRLIO_IMU_LABEL|imu}"
+
+imu_pose_in_lidar: "-0.00855 -0.001 0.055 -90 0 180"
+baselink2lidar_pose_str: "-0.001 -0.00855 0.055 -90 0 180"
+
+ignore_point_timestamps: false
+
+# Range limits, from the LiDAR [m]: those of upstream's configuration for the
+# same LiDAR (XT32, grandtour.yaml). The other wrappers use 1 m and 100 m.
+lidar:
+  min_range_m: ${BIEVRLIO_MIN_RANGE|0.5}
+  max_range_m: ${BIEVRLIO_MAX_RANGE|100.0}
